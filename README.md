@@ -114,3 +114,7 @@ Se o projeto tiver testes configurados:
 ```bash
 python manage.py test
 ```
+
+```markdown
+Branch de desenvolvimento: `develop`.
+```
