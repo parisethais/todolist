@@ -1,0 +1,37 @@
+{% extends "tasks/base.html" %}
+
+{% block title %}
+  {% if form.instance.pk %}
+    Editar tarefa
+  {% else %}
+    Nova tarefa
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">
+        {% if form.instance.pk %}
+          Editar tarefa
+        {% else %}
+          Nova tarefa
+        {% endif %}
+      </h1>
+      <p class="page-subtitle">
+        Defina descrição, prazo (se quiser), status e tags.
+      </p>
+    </div>
+  </header>
+
+  <div class="form-card">
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <div style="margin-top: 1rem; display: flex; gap: 0.5rem;">
+        <button type="submit" class="btn btn-primary">Salvar</button>
+        <a href="{% url 'task-list' %}" class="btn btn-ghost">Cancelar</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

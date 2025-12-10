@@ -1,0 +1,85 @@
+{% extends "tasks/base.html" %}
+
+{% block title %}Lista de tarefas{% endblock %}
+
+{% block content %}
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">Lista de tarefas</h1>
+      <p class="page-subtitle">
+        Veja suas tarefas, conclua, edite ou remova o que já não faz sentido.
+      </p>
+    </div>
+
+    <a href="{% url 'task-create' %}" class="btn btn-primary">
+      ➕ Nova tarefa
+    </a>
+  </header>
+
+  {% if tasks %}
+    <ul class="task-list">
+      {# ... aqui fica igual às tasks que já montamos ... #}
+      {% for task in tasks %}
+        <li class="task-card">
+          <div class="task-main">
+            <div class="task-title {% if task.is_done %}done{% endif %}">
+              {{ task.content }}
+            </div>
+
+            <div class="task-meta">
+              Criada em: {{ task.created_at|date:"d/m/Y H:i" }}<br />
+              {% if task.deadline %}
+                Prazo: {{ task.deadline|date:"d/m/Y H:i" }}
+              {% else %}
+                Prazo: sem prazo definido
+              {% endif %}
+            </div>
+
+            <div class="task-tags">
+              <span style="font-weight: 500; font-size: 0.78rem;">Tags:</span>
+              {% with tags=task.tags.all %}
+                {% if tags %}
+                  {% for tag in tags %}
+                    <span class="tag-pill">{{ tag.name }}</span>
+                  {% endfor %}
+                {% else %}
+                  <span style="font-size: 0.78rem; color: var(--text-muted);">
+                    sem tags
+                  </span>
+                {% endif %}
+              {% endwith %}
+            </div>
+          </div>
+
+          <div class="task-actions">
+            <form action="{% url 'task-toggle' task.pk %}" method="post">
+              {% csrf_token %}
+              {% if task.is_done %}
+                <button type="submit" class="btn btn-ghost">Desfazer</button>
+              {% else %}
+                <button type="submit" class="btn btn-primary">Concluir</button>
+              {% endif %}
+            </form>
+
+            <div class="task-actions-links">
+              <a href="{% url 'task-update' task.pk %}">Editar</a> ·
+              <a href="{% url 'task-delete' task.pk %}">Excluir</a>
+            </div>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="empty-state">
+      <div class="empty-state-icon">🗒️</div>
+      <div class="empty-state-title">Nenhuma tarefa por aqui ainda</div>
+      <div class="empty-state-text">
+        Comece adicionando a primeira tarefa do dia.
+        Pequenas ações viram grandes avanços.
+      </div>
+      <a href="{% url 'task-create' %}" class="btn btn-primary">
+        ➕ Criar primeira tarefa
+      </a>
+    </div>
+  {% endif %}
+{% endblock %}

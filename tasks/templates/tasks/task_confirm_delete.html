@@ -1,0 +1,27 @@
+{% extends "tasks/base.html" %}
+
+{% block title %}Excluir tarefa{% endblock %}
+
+{% block content %}
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">Excluir tarefa</h1>
+      <p class="page-subtitle">
+        Essa ação é permanente, mas a calma é sua.
+      </p>
+    </div>
+  </header>
+
+  <div class="delete-card">
+    <p>
+      Tem certeza que deseja excluir a tarefa:
+      "<strong>{{ object.content }}</strong>"?
+    </p>
+
+    <form method="post" style="display: flex; gap: 0.5rem;">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger">Sim, excluir</button>
+      <a href="{% url 'task-list' %}" class="btn btn-ghost">Cancelar</a>
+    </form>
+  </div>
+{% endblock %}

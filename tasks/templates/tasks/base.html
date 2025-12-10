@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{% block title %}Lista de Tarefas{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'tasks/custom.css' %}">
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <div>
+          <div class="sidebar-title">
+            TO-DO List
+          </div>
+
+          <ul class="sidebar-nav">
+            <li>
+              <a href="{% url 'task-list' %}">
+                <span>Página inicial</span>
+              </a>
+            </li>
+            <li>
+              <a href="{% url 'tag-list' %}">
+                <span>Lista de tags</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="main">
+        <div class="page-wrapper">
+          {% block content %}{% endblock %}
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

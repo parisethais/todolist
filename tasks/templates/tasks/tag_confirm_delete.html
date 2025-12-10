@@ -1,0 +1,29 @@
+{% extends "tasks/base.html" %}
+
+{% block title %}Excluir tag{% endblock %}
+
+{% block content %}
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">Excluir tag</h1>
+      <p class="page-subtitle">
+        Essa ação é permanente. As tarefas continuam existindo, apenas perderão esta tag.
+      </p>
+    </div>
+  </header>
+
+  <div class="delete-card">
+    <p>
+      Tem certeza que deseja excluir a tag?
+      <strong>"{{ object.name }}"</strong>?
+    </p>
+
+    <form method="post">
+      {% csrf_token %}
+      <div style="margin-top: 1rem; display: flex; gap: 0.5rem;">
+        <button type="submit" class="btn btn-danger">Excluir</button>
+        <a href="{% url 'tag-list' %}" class="btn btn-ghost">Cancelar</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

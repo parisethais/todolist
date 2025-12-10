@@ -1,0 +1,51 @@
+{% extends "tasks/base.html" %}
+
+{% block title %}Tags{% endblock %}
+
+{% block content %}
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">Tags</h1>
+      <p class="page-subtitle">
+        Organização rápida do que você tem pra fazer.
+      </p>
+    </div>
+
+    <a href="{% url 'tag-create' %}" class="btn btn-primary">
+      Add
+    </a>
+  </header>
+
+  {% if tags %}
+    <table class="table">
+      <thead>
+        <tr>
+          <th class="table-head-cell">Name</th>
+          <th class="table-head-cell table-head-center">Update</th>
+          <th class="table-head-cell table-head-center">Delete</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for tag in tags %}
+          <tr class="table-row">
+            <td class="table-cell">
+              {{ tag.name }}
+            </td>
+            <td class="table-cell table-cell-center">
+              <a href="{% url 'tag-update' tag.pk %}" class="btn btn-ghost">
+                Update
+              </a>
+            </td>
+            <td class="table-cell table-cell-center">
+              <a href="{% url 'tag-delete' tag.pk %}" class="btn btn-ghost">
+                Delete
+              </a>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="page-subtitle">Nenhuma tag cadastrada ainda.</p>
+  {% endif %}
+{% endblock %}
